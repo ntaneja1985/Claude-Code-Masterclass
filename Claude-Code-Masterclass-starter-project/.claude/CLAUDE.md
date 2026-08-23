@@ -32,3 +32,4 @@ Run tests matching a name: `npx vitest -t "renders the Create Heist link"`
 
 - Dont use semicolons for Javascript or Typescript code
 - Dont apply tailwind classes directly in component templates unless essential or just 1 at most. If an element needs more than a single tailwind class, combine into a custom class using the `@apply` directive
+

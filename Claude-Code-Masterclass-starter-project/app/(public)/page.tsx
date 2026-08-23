@@ -11,7 +11,7 @@ export default function Home() {
         <h1>
           P<Clock8 className="logo" strokeWidth={2.75} />cket Heist
         </h1>
-        <div>Tiny missions. Big office mischief.</div>
+        <div>Heist your to-do list.</div>
 
         <p style={{ marginTop: '2rem', fontSize: '1.1rem', lineHeight: '1.6', color: '#99A1AF', maxWidth: '600px', margin: '2rem auto 0' }}>
           Transform your workplace with bite-sized missions designed to bring teams together.
