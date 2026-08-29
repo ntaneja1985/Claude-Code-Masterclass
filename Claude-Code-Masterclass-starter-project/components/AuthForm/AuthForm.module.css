@@ -1,0 +1,35 @@
+@reference "../../app/globals.css";
+
+.form {
+  @apply flex flex-col gap-4 mt-6;
+}
+.field {
+  @apply flex flex-col gap-1;
+}
+.label {
+  @apply text-sm font-medium text-heading;
+}
+.input {
+  @apply bg-lighter border border-light rounded-md px-3 py-2 text-heading focus:outline-none focus:ring-2 focus:ring-primary;
+}
+.passwordField {
+  @apply relative flex items-center;
+}
+.passwordField .input {
+  @apply w-full pr-10;
+}
+.toggleButton {
+  @apply absolute right-2 flex items-center justify-center text-body hover:text-heading;
+}
+.error {
+  @apply text-error text-sm;
+}
+.submitBtn {
+  @apply w-full text-center mt-2;
+}
+.switchLink {
+  @apply text-center text-sm text-body mt-4;
+}
+.switchLink a {
+  @apply text-primary hover:underline;
+}
