@@ -1,0 +1,39 @@
+@reference "../globals.css";
+
+.hero {
+  @apply relative flex flex-col items-center text-center px-6 mx-auto w-full max-w-2xl;
+}
+
+.glow {
+  @apply pointer-events-none absolute -z-10 w-[36rem] h-[36rem] rounded-full opacity-30 blur-3xl;
+  top: -8rem;
+  background: radial-gradient(circle, var(--color-primary), var(--color-secondary) 60%, transparent 75%);
+}
+
+.wordmark {
+  @apply text-5xl md:text-6xl tracking-tight;
+}
+
+.tagline {
+  @apply mt-3 text-lg text-body max-w-md;
+}
+
+.brief {
+  @apply mt-10 text-body leading-relaxed max-w-md;
+}
+
+.actions {
+  @apply mt-10 flex flex-col items-center gap-4;
+}
+
+.registerBtn {
+  @apply px-8 py-3 text-base;
+}
+
+.loginPrompt {
+  @apply text-sm text-body;
+}
+
+.loginPrompt a {
+  @apply text-primary hover:underline;
+}
