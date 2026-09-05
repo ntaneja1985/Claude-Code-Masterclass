@@ -14,6 +14,7 @@ Wire the existing signup form (used via `AuthForm` in `app/(public)/signup/`) to
 - The three word lists must each contain enough unique words that regenerating a codename has a reasonably low chance of collision, though exact collision handling (e.g. retry-on-duplicate) is left as an open question below.
 - Use only the Firebase Web SDK (`firebase/auth`, `firebase/firestore` client APIs) for all of this — no Firebase Admin SDK, no server actions/API routes calling privileged Firebase APIs.
 - Reuse the existing Firebase app/config initialization already present in the codebase (the app's Firebase setup) rather than creating a second Firebase app instance.
+- Reorganize the existing flat `lib/firebase.ts` (exports `firebaseApp`) and `lib/auth.ts` (exports `firebaseAuth`) into a `lib/firebase/` folder (e.g. `lib/firebase/config.ts`), updating all existing imports across the codebase to the new paths.
 - Surface a clear error state on the signup form when account creation fails (e.g. email already in use, weak password, network failure), consistent with the form's existing client-side validation/error display pattern.
 - After successful signup (auth account created, displayName set, Firestore user document created), the user should end up in a signed-in state (consistent with the app's existing global auth-state listener) — no separate manual login step required.
 
@@ -35,11 +36,11 @@ Wire the existing signup form (used via `AuthForm` in `app/(public)/signup/`) to
 - A document exists in the Firestore `users` collection for the new user, containing the user's id and a `codename` field equal to the generated displayName, and containing no email field or other PII.
 - The signup flow uses only Firebase Web SDK client-side calls — no Admin SDK or privileged server-side Firebase code is introduced.
 - Firebase configuration used is the app's existing Firebase setup — no duplicate/second Firebase app initialization is introduced.
+- Firebase setup lives under `lib/firebase/` (e.g. `lib/firebase/config.ts`) instead of the previous flat `lib/firebase.ts`/`lib/auth.ts` files, with all existing imports updated accordingly.
 - Invalid or failed signup attempts (duplicate email, weak password, network error) show an appropriate error to the user on the signup form instead of crashing or failing silently.
 - After a successful signup, the app reflects the user as signed in (per the app's existing auth-state mechanism), without requiring the user to separately log in.
 
 ## Open Questions
-- The user's request references `@lib/firebase/config.ts` as the source of Firebase exports, but the current codebase has `lib/firebase.ts` (exporting `firebaseApp`) and a separate `lib/auth.ts` (exporting `firebaseAuth`) — should this feature continue using the existing flat-file structure, or should the Firebase setup be reorganized into a `lib/firebase/` folder as the user's phrasing implies?
 - What are the three word lists' themes/content (e.g. adjectives, colors, animals, nouns) — does the user have specific word lists in mind, or should they be chosen/curated as part of implementation?
 - If setting `displayName` or writing the Firestore `users` document fails after the Auth account was already created, what should happen — retry, roll back (delete the just-created Auth user), or leave the account created without a codename/document and let the user proceed?
 - Should codename uniqueness across the `users` collection be enforced (e.g. checked before writing, retried on collision), or is a duplicate codename across two different users acceptable since it's not used as an identifier?
